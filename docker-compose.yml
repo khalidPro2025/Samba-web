@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  flask:
+    build: ./flask-backend
+    volumes:
+      - ./shared:/shared
+    network_mode: "host"
+    extra_hosts:
+      - "freeipa.lasa.sn:192.168.1.26"
+      - "auth.lasa.sn:192.168.1.9"
+      - "toip.lasa.sn:192.168.1.9"
+      - "DESKTOP-8ILB3J8:192.168.1.12"
+
+  samba:
+    image: dperson/samba
+    container_name: lasa-samba
+    restart: always
+    environment:
+      USERID: 1000
+      GROUPID: 1000
+    volumes:
+      - ./shared:/mount
+    command: '-s "Public;/mount;yes;no;no;all" -u "pergentino;098765"'
+    network_mode: "host"
+    extra_hosts:
+      - "freeipa.lasa.sn:192.168.1.26"
+      - "auth.lasa.sn:192.168.1.9"
+      - "toip.lasa.sn:192.168.1.9"
+      - "DESKTOP-8ILB3J8:192.168.1.12"
+
+  nginx:
+    image: nginx:latest
+    container_name: lasa-nginx
+    restart: always
+    volumes:
+      - ./nginx/conf/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - flask
+    network_mode: "host"
+    extra_hosts:
+      - "freeipa.lasa.sn:192.168.1.26"
+      - "auth.lasa.sn:192.168.1.9"
+      - "toip.lasa.sn:192.168.1.9"
+      - "DESKTOP-8ILB3J8:192.168.1.12"

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>LASA + Samba – Partage de fichiers</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+    }
+
+    main {
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: box-shadow 0.3s;
+    }
+
+    .file-item:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .file-link {
+      text-decoration: none;
+      color: #004080;
+      font-weight: bold;
+    }
+
+    .file-link:hover {
+      text-decoration: underline;
+    }
+
+    .download-button {
+      padding: 8px 15px;
+      background-color: #0078D4;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9em;
+      transition: background-color 0.3s;
+    }
+
+    .download-button:hover {
+      background-color: #005ea6;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #777;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ESPACE LASA – PARTAGE DE FICHIERS POUR LES UTILISATEURS FÉDÉRÉS</h1>
+  </header>
+
+  <main>
+    <div class="file-item">
+      <a class="file-link" href="test-lasa.txt" target="_blank">📄 test-lasa.txt</a>
+      <a class="download-button" href="test-lasa.txt" download>Télécharger</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 LASA – Système de partage sécurisé via Samba
+  </footer>
+</body>
+</html>
+

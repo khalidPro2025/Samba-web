@@ -51,11 +51,11 @@ def index():
         {% endfor %}
         </ul>
 
-        <h2>📤 Subir un nuevo archivo</h2>
+        <h2>📤 Envoyer un nouveau fichier</h2>
         <form action="/upload" method="post" enctype="multipart/form-data">
             <input type="file" name="file" required>
             <br>
-            <input type="submit" value="Subir">
+            <input type="submit" value="Envoyer">
         </form>
 
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -74,23 +74,23 @@ def index():
 @app.route("/upload", methods=["POST"])
 def upload_file():
     if "file" not in request.files:
-        flash("❌ No se seleccionó ningún archivo", "error")
+        flash("❌ Aucun fichier sélectionné", "error")
         return redirect(url_for("index"))
 
     file = request.files["file"]
 
     if file.filename == "":
-        flash("❌ Nombre de archivo vacío", "error")
+        flash("❌ Nom de fichier vide", "error")
         return redirect(url_for("index"))
 
     if not allowed_file(file.filename):
-        flash(f"❌ Tipo de archivo no permitido. Solo: {', '.join(ALLOWED_EXTENSIONS)}", "error")
+        flash(f"❌ Type de fichier non autorisé. Seulement : {', '.join(ALLOWED_EXTENSIONS)}", "error")
         return redirect(url_for("index"))
 
-    # Guardar el archivo en la carpeta compartida
+    # Enregistrer le fichier dans le dossier partagé
     save_path = os.path.join(SHARED_FOLDER, file.filename)
     file.save(save_path)
-    flash(f"✅ Archivo '{file.filename}' subido correctamente.", "msg")
+    flash(f"✅ Fichier '{file.filename}' envoyé avec succès.", "msg")
     return redirect(url_for("index"))
 
 
